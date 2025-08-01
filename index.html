@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 220px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔐 Password Generator</h1>
+
+  <input type="number" id="letters" placeholder="Number of letters">
+  <input type="number" id="numbers" placeholder="Number of numbers">
+  <input type="number" id="symbols" placeholder="Number of symbols">
+  <br>
+  <button onclick="generatePassword()">Generate Password</button>
+
+  <div id="result"></div>
+
+  <script>
+    function generatePassword() {
+      const letters = parseInt(document.getElementById("letters").value) || 0;
+      const numbers = parseInt(document.getElementById("numbers").value) || 0;
+      const symbols = parseInt(document.getElementById("symbols").value) || 0;
+
+      const lettersSet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const numbersSet = "0123456789";
+      const symbolsSet = "!@#$%^&*()_+-=[]{}";
+
+      let password = [];
+
+      for (let i = 0; i < letters; i++) {
+        password.push(lettersSet[Math.floor(Math.random() * lettersSet.length)]);
+      }
+      for (let i = 0; i < numbers; i++) {
+        password.push(numbersSet[Math.floor(Math.random() * numbersSet.length)]);
+      }
+      for (let i = 0; i < symbols; i++) {
+        password.push(symbolsSet[Math.floor(Math.random() * symbolsSet.length)]);
+      }
+
+      // Shuffle password
+      password.sort(() => Math.random() - 0.5);
+
+      document.getElementById("result").innerText = "Your password: " + password.join('');
+    }
+  </script>
+</body>
+</html>
+
